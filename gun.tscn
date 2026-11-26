@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bf2dscjwe1w6s"]
+
+[ext_resource type="Script" uid="uid://dqknsvag8q3yc" path="res://gun/gun.gd" id="1_0qvfs"]
+[ext_resource type="Texture2D" uid="uid://bnbyxlrli7t4n" path="res://gun/art_atlas.png" id="2_qhldj"]
+
+[node name="Gun" type="Node2D" unique_id=1645274151]
+script = ExtResource("1_0qvfs")
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=10050791]
+wait_time = 0.25
+
+[node name="RotationOffset" type="Node2D" parent="." unique_id=1924470480]
+
+[node name="Sprite2D" type="Sprite2D" parent="RotationOffset" unique_id=1669229055]
+texture_filter = 1
+texture = ExtResource("2_qhldj")
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 16)
+
+[node name="Shadow" type="Sprite2D" parent="RotationOffset/Sprite2D" unique_id=1621435231]
+modulate = Color(0, 0, 0, 0.21568628)
+z_index = -1
+texture_filter = 1
+texture = ExtResource("2_qhldj")
+region_enabled = true
+region_rect = Rect2(32, 0, 16, 16)
+
+[node name="shootpos" type="Marker2D" parent="RotationOffset/Sprite2D" unique_id=362284878]
+position = Vector2(6, -2)
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]
