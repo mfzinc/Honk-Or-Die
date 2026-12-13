@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cl3do8yaqu4cm"]
+
+[ext_resource type="AudioStream" uid="uid://dgv3oj4k088a1" path="res://musinova-snowy-day-chill-relaxing-lofi-hip-hop-342715.mp3" id="1_p34rl"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" unique_id=508399873]
+stream = ExtResource("1_p34rl")
+autoplay = true
