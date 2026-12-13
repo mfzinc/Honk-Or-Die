@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dv64arqxv01e"]
+
+[ext_resource type="Script" uid="uid://csonaqx72hynq" path="res://script/zipline.gd" id="1_xtbjq"]
+
+[sub_resource type="Curve2D" id="Curve2D_fkye0"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 210, -19, 0, 0, 0, 0, 348, -57)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uixc8"]
+size = Vector2(168.14601, 9.021508)
+
+[node name="zipline" type="Path2D" unique_id=1580274616]
+curve = SubResource("Curve2D_fkye0")
+script = ExtResource("1_xtbjq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2020193594]
+position = Vector2(184, -10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1130805926]
+position = Vector2(97.4483, -28.7182)
+rotation = -0.26179934
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_uixc8")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=998483843]
+unique_name_in_owner = true
+position = Vector2(210, -19)
+rotation = -0.268703
+
+[node name="Line2D" type="Line2D" parent="." unique_id=263658031]
+points = PackedVector2Array(210, -19, 348, -57)
+width = 3.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

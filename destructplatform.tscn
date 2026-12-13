@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://544hq0nq4kpp"]
+
+[ext_resource type="Texture2D" uid="uid://djmijcdkcpep2" path="res://selfdestructplatform/tileset2.png" id="1_c2jsq"]
+[ext_resource type="Script" uid="uid://dlutv0uql2p06" path="res://single_use_platform.gd" id="1_pmpd0"]
+[ext_resource type="Texture2D" uid="uid://db7at8yyotq58" path="res://selfdestructplatform/crackedparticles.png" id="3_y0q63"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gw1wv"]
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7wuc3"]
+size = Vector2(20, 141.63583)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_sxw6y"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_uixc8"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 200.0
+initial_velocity_max = 200.0
+angular_velocity_min = -60.000015
+angular_velocity_max = 74.999985
+gravity = Vector3(0, 2000, 0)
+anim_offset_max = 1.0
+
+[node name="Destructplatform" type="Node2D" unique_id=647890161]
+
+[node name="single_use_platform" type="StaticBody2D" parent="." unique_id=1024751405]
+script = ExtResource("1_pmpd0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="single_use_platform" unique_id=872246370]
+shape = SubResource("RectangleShape2D_gw1wv")
+
+[node name="Sprite2D" type="Sprite2D" parent="single_use_platform" unique_id=1701808577]
+texture = ExtResource("1_c2jsq")
+region_enabled = true
+region_rect = Rect2(16, 16, 16, 16)
+
+[node name="Area2D" type="Area2D" parent="single_use_platform" unique_id=772177124]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="single_use_platform/Area2D" unique_id=621167974]
+position = Vector2(0, -15.006213)
+scale = Vector2(0.7747741, -0.0987573)
+shape = SubResource("RectangleShape2D_7wuc3")
+
+[node name="Timer" type="Timer" parent="single_use_platform" unique_id=455088909]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="single_use_platform" unique_id=1789307314]
+material = SubResource("CanvasItemMaterial_sxw6y")
+position = Vector2(0, 5)
+emitting = false
+amount = 5
+texture = ExtResource("3_y0q63")
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_uixc8")
+
+[node name="respawntimer" type="Timer" parent="single_use_platform" unique_id=1496037782]
+one_shot = true
+
+[connection signal="body_entered" from="single_use_platform/Area2D" to="single_use_platform" method="_on_area_2d_body_entered"]
+[connection signal="body_shape_entered" from="single_use_platform/Area2D" to="single_use_platform" method="_on_area_2d_body_shape_entered"]
+[connection signal="timeout" from="single_use_platform/Timer" to="single_use_platform" method="_on_timer_timeout"]
+[connection signal="timeout" from="single_use_platform/respawntimer" to="single_use_platform" method="_on_respawntimer_timeout"]
