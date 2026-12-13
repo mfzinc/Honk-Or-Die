@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dise1poqs5g3c"]
 
 [ext_resource type="Texture2D" uid="uid://bnbyxlrli7t4n" path="res://gun/art_atlas.png" id="1_y4yru"]
-[ext_resource type="Script" uid="uid://cl6m7krf4hgbf" path="res://gun/bullet.gd" id="2_e3deb"]
+[ext_resource type="Script" uid="uid://cl6m7krf4hgbf" path="res://script/bullet.gd" id="2_e3deb"]
 
 [sub_resource type="Animation" id="Animation_y4yru"]
 length = 0.001

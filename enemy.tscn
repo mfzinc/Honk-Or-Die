@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://cbrx4y66iks7t"]
+
+[ext_resource type="Script" uid="uid://b8uablq5s1hw0" path="res://script/angel_enemy.gd" id="1_2mvqj"]
+[ext_resource type="Texture2D" uid="uid://cvaktseobsrtc" path="res://enemy/movement/enemyattack.png" id="3_pmsee"]
+[ext_resource type="Texture2D" uid="uid://dwiu71ym0u3ev" path="res://enemy/movement/enemyflying.png" id="3_ppra6"]
+[ext_resource type="PackedScene" uid="uid://d3qh34b7oi7dx" path="res://healthbar/healthbar.tscn" id="4_p200p"]
+[ext_resource type="Texture2D" uid="uid://nyc5dx1mmwfe" path="res://enemy/movement/enemyhurt.png" id="5_pmsee"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pmsee"]
+atlas = ExtResource("3_pmsee")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1wwld"]
+atlas = ExtResource("3_pmsee")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y5vj3"]
+atlas = ExtResource("3_pmsee")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ffra"]
+atlas = ExtResource("3_pmsee")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e355f"]
+atlas = ExtResource("3_ppra6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_78jik"]
+atlas = ExtResource("3_ppra6")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3pv7"]
+atlas = ExtResource("3_ppra6")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xoplw"]
+atlas = ExtResource("3_ppra6")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gf88j"]
+atlas = ExtResource("5_pmsee")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbw0t"]
+atlas = ExtResource("5_pmsee")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjonb"]
+atlas = ExtResource("5_pmsee")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x1w7q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pmsee")
+}, {
+"duration": 1.2,
+"texture": SubResource("AtlasTexture_1wwld")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y5vj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ffra")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e355f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_78jik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3pv7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xoplw")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gf88j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbw0t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjonb")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ciuqg"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_x1w7q"]
+radius = 7.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7wuc3"]
+radius = 13.0
+
+[node name="Enemy" type="Node2D" unique_id=1282602320]
+
+[node name="AngelEnemy" type="CharacterBody2D" parent="." unique_id=113831075]
+script = ExtResource("1_2mvqj")
+
+[node name="HealthBar" parent="AngelEnemy" unique_id=1062019911 instance=ExtResource("4_p200p")]
+offset_left = -8.0
+offset_top = -23.0
+offset_right = 8.0
+offset_bottom = -16.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AngelEnemy" unique_id=243522429]
+sprite_frames = SubResource("SpriteFrames_x1w7q")
+animation = &"attack"
+autoplay = "fly"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AngelEnemy" unique_id=1753979706]
+light_mask = 2
+visibility_layer = 2
+shape = SubResource("CircleShape2D_ciuqg")
+
+[node name="Timer" type="Timer" parent="AngelEnemy" unique_id=751275315]
+autostart = true
+
+[node name="EnemyHitbox" type="Area2D" parent="AngelEnemy" unique_id=2129904464]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AngelEnemy/EnemyHitbox" unique_id=2023805910]
+shape = SubResource("CircleShape2D_x1w7q")
+
+[node name="EnemyDealDamageArea" type="Area2D" parent="AngelEnemy" unique_id=1273980255]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AngelEnemy/EnemyDealDamageArea" unique_id=1906413592]
+shape = SubResource("CircleShape2D_7wuc3")
+
+[connection signal="timeout" from="AngelEnemy/Timer" to="AngelEnemy" method="_on_timer_timeout"]
+[connection signal="area_entered" from="AngelEnemy/EnemyHitbox" to="AngelEnemy" method="_on_enemy_hitbox_area_entered"]

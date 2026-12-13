@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bf2dscjwe1w6s"]
 
-[ext_resource type="Script" uid="uid://dqknsvag8q3yc" path="res://gun/gun.gd" id="1_0qvfs"]
+[ext_resource type="Script" uid="uid://dqknsvag8q3yc" path="res://script/gun.gd" id="1_0qvfs"]
 [ext_resource type="Texture2D" uid="uid://bnbyxlrli7t4n" path="res://gun/art_atlas.png" id="2_qhldj"]
 
 [node name="Gun" type="Node2D" unique_id=1645274151]

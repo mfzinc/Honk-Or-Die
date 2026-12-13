@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://crg77x1hideo5"]
+
+[ext_resource type="Texture2D" uid="uid://cnabrle74dcpy" path="res://leaf/leaf.png" id="1_w8xep"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x1w7q"]
+radius = 7.0
+height = 14.0
+
+[node name="Leaf" type="Node2D" unique_id=777787858 groups=["leaf"]]
+
+[node name="Leaf" type="Area2D" parent="." unique_id=1562630220 groups=["leaf"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="Leaf" unique_id=78269347]
+texture = ExtResource("1_w8xep")
+
+[node name="Shadow" type="Sprite2D" parent="Leaf/Sprite2D" unique_id=1525432841]
+modulate = Color(0, 0, 0, 0.21568628)
+show_behind_parent = true
+position = Vector2(0.76, 1.17)
+texture = ExtResource("1_w8xep")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Leaf" unique_id=222587886 groups=["leaf"]]
+shape = SubResource("CapsuleShape2D_x1w7q")

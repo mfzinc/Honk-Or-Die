@@ -1,0 +1,303 @@
+[gd_scene format=3 uid="uid://pbj00mtjnx0e"]
+
+[ext_resource type="Script" uid="uid://cnlx0ducpsa18" path="res://script/player.gd" id="1_yw30f"]
+[ext_resource type="PackedScene" uid="uid://d3qh34b7oi7dx" path="res://healthbar/healthbar.tscn" id="2_boad6"]
+[ext_resource type="Texture2D" uid="uid://dewt7on3wos25" path="res://player/movement/idle.png" id="2_qjkh3"]
+[ext_resource type="Texture2D" uid="uid://dppeak57wub6i" path="res://player/movement/jumping.png" id="3_g6k8r"]
+[ext_resource type="Texture2D" uid="uid://c5i7t8dnv8jbq" path="res://player/movement/running.png" id="4_boad6"]
+[ext_resource type="PackedScene" uid="uid://cqk827vuq31lp" path="res://speedrun_timer.tscn" id="5_8t03j"]
+[ext_resource type="Texture2D" uid="uid://dwt6r7glddla0" path="res://player/movement/death.png" id="5_hg6s5"]
+[ext_resource type="Texture2D" uid="uid://cbndvh1hjqhxv" path="res://player/leafui.png" id="6_g6k8r"]
+[ext_resource type="Script" uid="uid://dwkoej1jle7ny" path="res://script/camerashake.gd" id="8_rgyib"]
+[ext_resource type="AudioStream" uid="uid://c0f4d7tq5dgil" path="res://player/jump.wav" id="10_8t03j"]
+[ext_resource type="AudioStream" uid="uid://no8hiar5aaie" path="res://player/game-fx-jump-dash_F#_major.wav" id="11_2ieo8"]
+[ext_resource type="PackedScene" uid="uid://cl3do8yaqu4cm" path="res://bgmusic.tscn" id="12_ebec5"]
+
+[sub_resource type="Shader" id="Shader_hg6s5"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.7.2.stable's CanvasItemMaterial.
+
+shader_type canvas_item;
+render_mode blend_mix;
+uniform int particles_anim_h_frames;
+uniform int particles_anim_v_frames;
+uniform bool particles_anim_loop;
+
+void vertex() {
+	float h_frames = float(particles_anim_h_frames);
+	float v_frames = float(particles_anim_v_frames);
+	VERTEX.xy /= vec2(h_frames, v_frames);
+	float particle_total_frames = float(particles_anim_h_frames * particles_anim_v_frames);
+	float particle_frame = floor(INSTANCE_CUSTOM.z * float(particle_total_frames));
+	if (!particles_anim_loop) {
+		particle_frame = clamp(particle_frame, 0.0, particle_total_frames - 1.0);
+	} else {
+		particle_frame = mod(particle_frame, particle_total_frames);
+	}	
+	vec2 scale_uv = UV / vec2(h_frames, v_frames);
+	UV = scale_uv + vec2(mod(particle_frame, h_frames) / h_frames, floor((particle_frame + 0.5) / h_frames) / v_frames);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8t03j"]
+shader = SubResource("Shader_hg6s5")
+shader_parameter/particles_anim_h_frames = 4
+shader_parameter/particles_anim_v_frames = 1
+shader_parameter/particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_a2uqv"]
+_limits = [0.0, 0.48223346, 0.0, 1.0]
+_data = [Vector2(0, 0.48223346), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_uixc8"]
+curve = SubResource("Curve_a2uqv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x1w7q"]
+gravity = Vector3(0, 0, 0)
+alpha_curve = SubResource("CurveTexture_uixc8")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e7oew"]
+atlas = ExtResource("5_hg6s5")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c35mf"]
+atlas = ExtResource("5_hg6s5")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_65viv"]
+atlas = ExtResource("5_hg6s5")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x7c3f"]
+atlas = ExtResource("5_hg6s5")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rgyib"]
+atlas = ExtResource("2_qjkh3")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hg6s5"]
+atlas = ExtResource("2_qjkh3")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8t03j"]
+atlas = ExtResource("2_qjkh3")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ieo8"]
+atlas = ExtResource("3_g6k8r")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ebec5"]
+atlas = ExtResource("3_g6k8r")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yllr7"]
+atlas = ExtResource("3_g6k8r")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kb6p2"]
+atlas = ExtResource("4_boad6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wodsf"]
+atlas = ExtResource("4_boad6")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32hag"]
+atlas = ExtResource("4_boad6")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqiix"]
+atlas = ExtResource("4_boad6")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_74vlo"]
+animations = [{
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_e7oew")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c35mf")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_65viv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x7c3f")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_65viv")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_x7c3f")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_65viv")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_x7c3f")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rgyib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hg6s5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8t03j")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ieo8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebec5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ebec5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yllr7")
+}],
+"loop": 1,
+"name": &"jumping",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kb6p2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wodsf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32hag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqiix")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g6k8r"]
+size = Vector2(3, 3)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x1w7q"]
+radius = 4.0
+height = 20.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ppra6"]
+radius = 9.0
+height = 26.0
+
+[node name="Player" type="Node2D" unique_id=314010605]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1859173479 groups=["leaf", "player"]]
+script = ExtResource("1_yw30f")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody2D" unique_id=1999209569]
+offset = Vector2(0, -8.52)
+transform = Transform2D(1, 0, 0, 1, 0, -8.52)
+
+[node name="TextureRect" type="TextureRect" parent="CharacterBody2D/CanvasLayer" unique_id=2067959004]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -251.0
+offset_top = -160.48
+offset_right = -187.0
+offset_bottom = -96.479996
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.75, 1.75)
+size_flags_horizontal = 4
+texture = ExtResource("6_g6k8r")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="CharacterBody2D/CanvasLayer/TextureRect" unique_id=1912091466]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.48214284
+anchor_right = 0.5
+anchor_bottom = 0.48214287
+offset_left = -6.285715
+offset_top = -12.0
+offset_right = 5.714287
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8745098, 1, 0.43137255, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="DashParticles" type="GPUParticles2D" parent="CharacterBody2D" unique_id=1142569695]
+material = SubResource("ShaderMaterial_8t03j")
+position = Vector2(4, -1)
+texture = ExtResource("4_boad6")
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_x1w7q")
+
+[node name="HealthBar" parent="CharacterBody2D" unique_id=1062019911 instance=ExtResource("2_boad6")]
+offset_left = -8.0
+offset_top = -23.0
+offset_right = 8.0
+offset_bottom = -16.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=1098921569]
+show_behind_parent = true
+position = Vector2(1, -1)
+sprite_frames = SubResource("SpriteFrames_74vlo")
+animation = &"death"
+autoplay = "idle"
+frame = 3
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2052971889]
+show_behind_parent = true
+position = Vector2(-0.5, 11.5)
+shape = SubResource("RectangleShape2D_g6k8r")
+
+[node name="PickupAreaa" type="Area2D" parent="CharacterBody2D" unique_id=992851705 groups=["leaf"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/PickupAreaa" unique_id=50960794]
+shape = SubResource("CapsuleShape2D_x1w7q")
+
+[node name="PlayerHitbox" type="Area2D" parent="CharacterBody2D" unique_id=1105793783]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/PlayerHitbox" unique_id=14713089]
+shape = SubResource("CapsuleShape2D_ppra6")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=2123118430 groups=["camera"]]
+script = ExtResource("8_rgyib")
+
+[node name="CanvasLayer" parent="CharacterBody2D/Camera2D" unique_id=422793125 instance=ExtResource("5_8t03j")]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="CharacterBody2D" unique_id=1641030106]
+stream = ExtResource("10_8t03j")
+
+[node name="AudioStreamPlayer2D2" type="AudioStreamPlayer2D" parent="CharacterBody2D" unique_id=702152751]
+stream = ExtResource("11_2ieo8")
+
+[node name="AudioStreamPlayer2D3" parent="CharacterBody2D" unique_id=508399873 instance=ExtResource("12_ebec5")]
+autoplay = false
+
+[node name="CanvasLayer" parent="." unique_id=864551370 instance=ExtResource("5_8t03j")]
+
+[connection signal="area_entered" from="CharacterBody2D/PickupAreaa" to="CharacterBody2D" method="_on_pickup_areaa_area_entered"]
