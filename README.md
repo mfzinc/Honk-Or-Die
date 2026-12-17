@@ -1,12 +1,15 @@
 Honk Or Die
 
-ABOUT
+ABOUT:
+
 This is a fast paced platformer game and also my first game. In this game you will play as a goose, that somehow trespassed into the heaven, to find his dad soul. Somehow some of the angel saw you, and they weren't happy. They try to retrieve you back to the earth. So your goals is to finish all challenging parkour as quickly as possible while dodging flying enemies and avoiding the falling to the void xD. trust me is not that easy, i have failed a lot of attempt throughtout developing
 
-FEATURES
+FEATURES:
+
 the game has a speedrun timer that tracks your best personal record.
 
-CONTROLS
+CONTROLS:
+
 - A/D - Left & Right
 - Spacebar - Jump
 - Q - Dash
